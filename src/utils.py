@@ -23,8 +23,8 @@ def derive_key_value(secret_key: str) -> int:
 
 def load_rgb_image(image_path: str) -> Image.Image:
     """Open an image and ensure it is converted to RGB format."""
-    path = Path(image_path)
-    if not path.exists():
+    path = Path(image_path).expanduser().resolve()
+    if not path.exists() or not path.is_file():
         raise FileNotFoundError(f"Image file not found: {image_path}")
 
     try:
@@ -38,6 +38,6 @@ def load_rgb_image(image_path: str) -> Image.Image:
 
 def save_image(image: Image.Image, output_path: str) -> None:
     """Create parent directories and save the image to disk."""
-    output = Path(output_path)
+    output = Path(output_path).expanduser().resolve()
     output.parent.mkdir(parents=True, exist_ok=True)
     image.save(output)
